@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREC Decision Guide — Ontario Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f7f6f3;--bg3:#f0efe9;
+  --text:#1a1917;--text2:#6b6860;--text3:#9c9a94;
+  --border:#e3e1d9;--border2:#cccab8;
+  --green:#1d9e75;--green-bg:#e1f5ee;--green-text:#085041;
+  --amber:#ba7517;--amber-bg:#faeeda;--amber-text:#412402;
+  --red:#d85a30;--red-bg:#faece7;--red-text:#4a1b0c;
+  --blue:#185fa5;--blue-bg:#e6f1fb;--blue-text:#042c53;
+  --radius:8px;--radius-lg:12px;
+  font-size:15px;
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg3);color:var(--text);line-height:1.7;min-height:100vh;padding:32px 16px}
+
+.shell{max-width:760px;margin:0 auto}
+
+header{margin-bottom:28px}
+.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+h1{font-size:26px;font-weight:500;line-height:1.25;color:var(--text)}
+.subtitle{font-size:14px;color:var(--text2);margin-top:5px}
+
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+
+/* tabs */
+.tab-bar{display:flex;border-bottom:0.5px solid var(--border);overflow-x:auto;background:var(--bg2)}
+.tb{padding:11px 18px;font-size:13px;font-family:inherit;font-weight:400;border:none;background:transparent;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s}
+.tb.on{color:var(--text);border-bottom-color:var(--text);font-weight:500;background:var(--bg)}
+.tb:hover:not(.on){color:var(--text);background:var(--bg3)}
+.pane{display:none;padding:24px 28px}.pane.on{display:block}
+
+/* stat row */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px}
+.sc{background:var(--bg2);border-radius:var(--radius);padding:12px 14px}
+.sc-l{font-size:11px;color:var(--text3);margin-bottom:3px}
+.sc-v{font-size:21px;font-weight:500;color:var(--text)}
+.sc-n{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* info/warn boxes */
+.ibox{background:var(--blue-bg);border:0.5px solid #b5d4f4;border-radius:var(--radius);padding:11px 13px;font-size:13px;color:var(--blue-text);margin-bottom:14px;line-height:1.6}
+.wbox{background:var(--amber-bg);border:0.5px solid #fac775;border-radius:var(--radius);padding:11px 13px;font-size:13px;color:var(--amber-text);margin-bottom:14px;line-height:1.6}
+.ibox b,.wbox b{font-weight:500}
+
+/* section heading */
+.sh{font-size:14px;font-weight:500;color:var(--text);margin:0 0 10px}
+
+/* checklist */
+.clist{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.ci-row{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--text2)}
+.ci-check{color:var(--green);font-size:16px;margin-top:1px;flex-shrink:0;line-height:1}
+
+/* flow diagram */
+.flow-wrap{background:var(--bg2);border-radius:var(--radius-lg);padding:16px;margin-bottom:14px}
+.flow-caption{font-size:11px;color:var(--text3);text-align:center;margin-bottom:10px}
+.flow{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0}
+.fn{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:11px;text-align:center;min-width:76px}
+.fn-l{color:var(--text3);font-size:10px}
+.fn-n{font-weight:500;font-size:12px;color:var(--text)}
+.fn-hi{border-color:#b5d4f4;background:var(--blue-bg)}
+.fn-hi .fn-l{color:var(--blue-text)}
+.fn-hi .fn-n{color:var(--blue-text)}
+.fa{color:var(--text3);font-size:16px;padding:0 6px}
+.flow-note{font-size:11px;color:var(--text3);text-align:center;margin-top:8px}
+
+/* flow branch for partner tab */
+.fn-branch{display:flex;flex-direction:column;gap:5px}
+
+/* accordion cards */
+.acc-card{border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:8px;overflow:hidden}
+.acc-head{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;background:var(--bg);transition:background .12s;user-select:none}
+.acc-head:hover{background:var(--bg2)}
+.acc-icon{font-size:18px;flex-shrink:0}
+.acc-icon.pro{color:var(--green)}
+.acc-icon.con{color:var(--red)}
+.acc-icon.neu{color:var(--text3)}
+.acc-title{font-size:13px;font-weight:500;flex:1;color:var(--text)}
+.acc-chev{color:var(--text3);font-size:13px;transition:transform .2s;flex-shrink:0}
+.acc-card.ex .acc-chev{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 15px 14px;font-size:13px;color:var(--text2);line-height:1.65;border-top:0.5px solid var(--border);padding-top:12px}
+.acc-card.ex .acc-body{display:block}
+.acc-card.ex .acc-head{background:var(--bg2)}
+
+/* two-col grid */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mini-card{background:var(--bg2);border-radius:var(--radius);padding:12px 13px}
+.mini-title{font-size:12px;font-weight:500;margin-bottom:5px;color:var(--text)}
+.mini-list{font-size:12px;color:var(--text2);padding-left:14px;line-height:1.8}
+
+.divider{border:none;border-top:0.5px solid var(--border);margin:16px 0}
+
+/* Decision matrix */
+.q-block{margin-bottom:20px}
+.q-label{font-size:13px;font-weight:500;margin-bottom:4px;color:var(--text)}
+.q-sub{font-size:12px;color:var(--text3);margin-bottom:9px}
+.q-opts{display:flex;flex-wrap:wrap;gap:7px}
+.qo{padding:7px 14px;font-size:12px;font-family:inherit;border:0.5px solid var(--border2);border-radius:var(--radius);cursor:pointer;background:transparent;color:var(--text2);transition:all .15s}
+.qo:hover{border-color:var(--text2);color:var(--text)}
+.qo.sel{background:var(--blue-bg);border-color:#185fa5;color:var(--blue-text);font-weight:500}
+
+/* Score */
+.score-wrap{border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-top:20px;display:none}
+.score-wrap.vis{display:block}
+.score-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.s-num{font-size:26px;font-weight:500;color:var(--text)}
+.s-cat{font-size:12px;color:var(--text2)}
+.s-bar-bg{height:7px;border-radius:4px;background:var(--bg3);margin:10px 0 16px;overflow:hidden}
+.s-bar{height:100%;border-radius:4px;transition:width .5s ease}
+.rbox{background:var(--bg2);border-radius:var(--radius);padding:13px 15px;margin-bottom:14px}
+.r-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px}
+.r-body{font-size:13px;color:var(--text2);line-height:1.65}
+.flag-title{font-size:12px;font-weight:500;margin-bottom:8px;color:var(--text)}
+.flist{list-style:none;padding:0}
+.flist li{padding:4px 0;font-size:12px;color:var(--text2);display:flex;align-items:flex-start;gap:8px;line-height:1.55}
+.flist li .fi{flex-shrink:0;margin-top:2px;font-size:14px}
+
+/* cta button */
+.cta-btn{display:block;width:100%;margin-top:16px;padding:10px 16px;font-size:13px;font-family:inherit;font-weight:500;color:var(--text);background:var(--bg);border:0.5px solid var(--border2);border-radius:var(--radius);cursor:pointer;transition:background .15s}
+.cta-btn:hover{background:var(--bg2)}
+
+/* reset link */
+.reset-row{text-align:right;margin-top:8px}
+.reset-btn{font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit}
+.reset-btn:hover{color:var(--text2)}
+
+/* progress bar for matrix */
+.mx-progress{font-size:11px;color:var(--text3);margin-bottom:16px}
+.mx-progress-bar{height:3px;background:var(--bg3);border-radius:2px;margin-top:4px;overflow:hidden}
+.mx-progress-fill{height:100%;background:var(--green);border-radius:2px;transition:width .3s ease}
+
+/* footer */
+.doc-footer{margin-top:24px;font-size:11px;color:var(--text3);text-align:center;line-height:1.7}
+
+/* SVG icons — inline mini set */
+.icon{display:inline-block;vertical-align:middle;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="logo-row"><div class="logo-dot"></div><span class="eyebrow">Ontario Real Estate</span></div>
+    <h1>Personal Real Estate Corporation (PREC)<br>Decision Guide</h1>
+    <p class="subtitle">A comprehensive reference for Ontario registrants exploring incorporation — including a scored decision matrix.</p>
+  </header>
+
+  <div class="card">
+    <div class="tab-bar" role="tablist">
+      <button class="tb on" onclick="ST('ov',this)" role="tab">Overview</button>
+      <button class="tb" onclick="ST('pr',this)" role="tab">Benefits</button>
+      <button class="tb" onclick="ST('co',this)" role="tab">Risks &amp; costs</button>
+      <button class="tb" onclick="ST('pa',this)" role="tab">Partner considerations</button>
+      <button class="tb" onclick="ST('mx',this)" role="tab">Decision matrix</button>
+    </div>
+
+    <!-- ── OVERVIEW ── -->
+    <div id="p-ov" class="pane on">
+      <div class="stat-row">
+        <div class="sc"><div class="sc-l">Corporate tax rate (SBD)</div><div class="sc-v">12.2%</div><div class="sc-n">ON + federal, first $500k</div></div>
+        <div class="sc"><div class="sc-l">Top personal marginal rate</div><div class="sc-v">53.53%</div><div class="sc-n">Ontario combined</div></div>
+        <div class="sc"><div class="sc-l">LCGE (2024)</div><div class="sc-v">$1.25M</div><div class="sc-n">Per shareholder, QSBC shares</div></div>
+        <div class="sc"><div class="sc-l">SBD income limit</div><div class="sc-v">$500k</div><div class="sc-n">Active business income / yr</div></div>
+      </div>
+
+      <p class="sh">What is a PREC?</p>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">A Personal Real Estate Corporation (PREC) is a corporation through which a registered real estate salesperson or broker can provide their professional services. PRECs were authorized in Ontario under the <em>Trust in Real Estate Services Act, 2020</em> (TRESA). The brokerage pays commissions to the PREC rather than the registrant directly; the registrant then draws salary or dividends from the corporation, optimizing the timing and form of personal income.</p>
+
+      <div class="ibox"><b>Key principle:</b> A PREC is a personal service vehicle only. It cannot carry on any other business. The registrant remains personally and professionally responsible for all obligations under TRESA.</div>
+
+      <p class="sh">Structural requirements (TRESA)</p>
+      <div class="clist">
+        <div class="ci-row"><span class="ci-check">✓</span><span><b>Sole voting shareholder:</b> The registrant must be the only holder of voting shares in the PREC.</span></div>
+        <div class="ci-row"><span class="ci-check">✓</span><span><b>Non-voting shares:</b> Spouse, parents, siblings, and adult children may hold non-voting shares, enabling income splitting via dividends.</span></div>
+        <div class="ci-row"><span class="ci-check">✓</span><span><b>Sole director:</b> The registrant must be the only director of the PREC.</span></div>
+        <div class="ci-row"><span class="ci-check">✓</span><span><b>Brokerage relationship:</b> The PREC must be employed by or associated with a registered brokerage. The registrant continues operating under that brokerage's licence.</span></div>
+        <div class="ci-row"><span class="ci-check">✓</span><span><b>Exclusive purpose:</b> The PREC may only carry on the business of trading in real estate on behalf of the controlling registrant.</span></div>
+      </div>
+
+      <p class="sh">Commission flow</p>
+      <div class="flow-wrap">
+        <div class="flow-caption">Under a PREC structure</div>
+        <div class="flow">
+          <div class="fn"><div class="fn-l">Client</div><div class="fn-n">Buyer/Seller</div></div>
+          <div class="fa">→</div>
+          <div class="fn"><div class="fn-l">Brokerage</div><div class="fn-n">Takes split</div></div>
+          <div class="fa">→</div>
+          <div class="fn fn-hi"><div class="fn-l">PREC</div><div class="fn-n">Corporation</div></div>
+          <div class="fa">→</div>
+          <div class="fn"><div class="fn-l">Registrant</div><div class="fn-n">Salary / Div</div></div>
+        </div>
+        <div class="flow-note">Net commission (after brokerage split) flows to the PREC. The corporation pays the registrant via salary or dividends — timing chosen to optimize personal tax each year.</div>
+      </div>
+
+      <div class="wbox"><b>Brokerage approval required.</b> Not all brokerages accommodate PRECs or have existing processes in place. Confirm your brokerage's willingness and contractual requirements before beginning the incorporation process.</div>
+
+      <p class="sh">TRESA vs. REBBA — does it matter?</p>
+      <p style="font-size:13px;color:var(--text2)">TRESA replaced REBBA 2002 in phased stages from 2023. PRECs were originally authorized under REBBA amendments in 2020 and remain fully valid under TRESA. The core PREC rules are consistent across both Acts. Advisors should confirm any brokerage-specific requirements that may have been updated under the TRESA framework.</p>
+    </div>
+
+    <!-- ── BENEFITS ── -->
+    <div id="p-pr" class="pane">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:16px">The core financial and planning advantages of incorporating as a PREC. Click any item to expand detail.</p>
+      <div id="pros-list"></div>
+      <div class="wbox" style="margin-top:12px"><b>Important caveat:</b> The tax deferral benefit only materializes if earnings are <em>retained</em> inside the corporation. If all after-tax corporate income is withdrawn immediately, the net benefit shrinks significantly and may not justify the overhead costs.</div>
+    </div>
+
+    <!-- ── RISKS & COSTS ── -->
+    <div id="p-co" class="pane">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:16px">The costs, complexities, and trade-offs to weigh before incorporating. Click any item to expand detail.</p>
+      <div id="cons-list"></div>
+    </div>
+
+    <!-- ── PARTNER CONSIDERATIONS ── -->
+    <div id="p-pa" class="pane">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:16px">Specific considerations when an informal commission-sharing arrangement — such as a parent-child or spouse partnership — is being continued within a PREC structure.</p>
+      <div class="ibox"><b>Under TRESA:</b> A PREC may employ other registered salespersons or brokers. The employed registrant remains associated with the same brokerage; they simply receive income via PREC payroll rather than directly from the brokerage.</div>
+
+      <p class="sh">Updated commission flow with a partner-employee</p>
+      <div class="flow-wrap">
+        <div class="flow">
+          <div class="fn"><div class="fn-l">Sale</div><div class="fn-n">Commission</div></div>
+          <div class="fa">→</div>
+          <div class="fn"><div class="fn-l">Brokerage</div><div class="fn-n">Net split</div></div>
+          <div class="fa">→</div>
+          <div class="fn fn-hi"><div class="fn-l">PREC</div><div class="fn-n">Full amount</div></div>
+          <div class="fa">→</div>
+          <div class="fn-branch">
+            <div class="fn"><div class="fn-l">Registrant</div><div class="fn-n">Salary / Div</div></div>
+            <div class="fn"><div class="fn-l">Partner</div><div class="fn-n">T4 salary</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="partner-list"></div>
+      <div class="divider"></div>
+
+      <p class="sh">Should the partner also incorporate their own PREC?</p>
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-title">Partner stays as PREC employee</div>
+          <ul class="mini-list">
+            <li>Simpler — one corporation only</li>
+            <li>Registrant controls all distributions</li>
+            <li>Partner income fully exposed to personal tax rates</li>
+            <li>Partner loses access to own SBD room</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Partner also incorporates their own PREC</div>
+          <ul class="mini-list">
+            <li>Each earns own $500k SBD room</li>
+            <li>Partner gets own deferral &amp; income splitting</li>
+            <li>Two corporations — more complexity and cost</li>
+            <li>Brokerage must accommodate both PRECs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wbox"><b>Formalise the arrangement before incorporating.</b> If the existing split has been informal (no written agreement), a proper employment contract must be drafted before incorporating. Undocumented arrangements create CRA audit risk regarding the deductibility of partner compensation within the PREC.</div>
+    </div>
+
+    <!-- ── DECISION MATRIX ── -->
+    <div id="p-mx" class="pane">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:4px">Answer all questions to receive a personalised incorporation readiness score and tailored considerations.</p>
+      <div class="mx-progress" id="mx-prog">0 of 8 answered
+        <div class="mx-progress-bar"><div class="mx-progress-fill" id="mx-pfill" style="width:0%"></div></div>
+      </div>
+      <div id="mx-qs"></div>
+      <div class="score-wrap" id="sw">
+        <div class="score-top">
+          <div>
+            <div style="font-size:11px;color:var(--text3);margin-bottom:3px">Incorporation readiness score</div>
+            <div class="s-num" id="s-num">—</div>
+          </div>
+          <div class="s-cat" id="s-cat">—</div>
+        </div>
+        <div class="s-bar-bg"><div class="s-bar" id="s-bar" style="width:0%"></div></div>
+        <div class="rbox">
+          <div class="r-title" id="r-title">—</div>
+          <div class="r-body" id="r-body"></div>
+        </div>
+        <div class="flag-title">Key factors flagged from your answers:</div>
+        <ul class="flist" id="fl"></ul>
+        <div class="reset-row"><button class="reset-btn" onclick="resetMatrix()">Reset answers</button></div>
+      </div>
+    </div>
+  </div><!-- /card -->
+
+  <div class="doc-footer">
+    For discussion purposes only &mdash; not legal or tax advice.<br>
+    Clients should consult a qualified Ontario tax accountant and corporate lawyer before making any incorporation decisions.
+  </div>
+</div>
+
+<script>
+const ANS={};
+
+function ST(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+const PROS=[
+  {ic:'%',cls:'pro',title:'Tax deferral on retained earnings',body:'The most powerful benefit of a PREC. Corporate active business income up to $500,000 is taxed at approximately 12.2% (Ontario combined federal/provincial small business rate). Personal marginal rates on the same income can reach 40–53.5%. On $100,000 of retained earnings, roughly $28,000–$41,000 more capital remains inside the corporation to compound — versus withdrawing it personally. This deferral advantage grows significantly over a career: the higher the income, the more that is retained, and the longer the horizon, the greater the benefit.'},
+  {ic:'👥',cls:'pro',title:'Income splitting via family shareholders',body:'Non-voting shares can be held by a spouse, adult children (18+), parents, and siblings. The PREC can declare dividends to these shareholders, spreading income across family members in lower tax brackets. Critical caveat: the Tax on Split Income (TOSI) rules restrict income splitting to family members who are genuinely active in the business or meet specific safe harbours (e.g., spouse over 65, or meeting the "excluded shares" test). A tax lawyer must design the share structure carefully to avoid TOSI exposure. Improperly structured income splitting can result in the dividends being taxed at the top marginal rate.'},
+  {ic:'★',cls:'pro',title:'Lifetime Capital Gains Exemption (LCGE)',body:'If the PREC qualifies as a Qualified Small Business Corporation (QSBC) at the time its shares are sold, each shareholder may shelter up to approximately $1.25 million (indexed annually) in capital gains via their personal LCGE — completely tax-free. Multiple family shareholders can each access their own LCGE, dramatically multiplying the total shelter available on a sale or wind-up. Qualifying requires satisfying holding period conditions, asset tests (90%+ of assets used in active business), and CCPC status. Planning well in advance of any intended sale is essential — this benefit cannot be created retroactively.'},
+  {ic:'♥',cls:'pro',title:'Private Health Services Plan (PHSP)',body:'The PREC can establish a Private Health Services Plan (also called a Health Spending Account). This allows health and dental expenses for the registrant and their eligible family members to flow through the corporation as a fully deductible business expense. Premiums are deductible by the PREC, and when structured correctly, the benefit is not taxable to the employee-registrant. This converts personal, after-tax health costs into pre-tax corporate dollars — a simple, practical benefit for registrants with meaningful out-of-pocket health expenses.'},
+  {ic:'📈',cls:'pro',title:'Corporate investment and retirement accumulation',body:'Retained earnings inside the PREC can be invested in a corporate brokerage account (equities, fixed income, GICs, etc.). While passive income earned inside a corporation is taxed at a high rate (~50.17% in Ontario), the key advantage is that a much larger principal is invested sooner due to the lower initial corporate tax on earned income. The compounding effect of this larger base over years or decades produces a meaningful long-term accumulation advantage. A PREC structure can also support an Individual Pension Plan (IPP), which allows significantly higher annual pension contributions than a personal RRSP for older, higher-income registrants.'},
+  {ic:'🧾',cls:'pro',title:'Expanded and better-documented expense deductibility',body:'A PREC structure supports broader deductions: salary paid to a spouse or other family member for legitimate services (administration, marketing, showing support); home office expenses; vehicle costs; technology; and professional development. All compensation paid to employed family members is deductible against corporate income, provided it reflects fair market value for services actually rendered. The discipline imposed by proper corporate bookkeeping also makes expense claims more defensible in a CRA audit.'},
+  {ic:'🛡',cls:'pro',title:'Limited creditor protection',body:'Assets held inside the PREC are generally separate from the registrant\'s personal estate, offering some protection from personal creditors. This protection is most meaningful for accumulated corporate savings — it does not shield the registrant from professional liability under TRESA, and most brokerages require personal guarantees that override any corporate veil. It should not be considered a substitute for E&O insurance or personal liability coverage, but it does provide a useful structural separation between business and personal assets.'},
+  {ic:'📅',cls:'pro',title:'Fiscal year flexibility',body:'A corporation can choose any fiscal year end, unlike the mandatory December 31 year end for individual sole proprietors. This allows the registrant to time salary bonuses across two calendar years for personal tax deferral, smooth income in years with uneven commission cycles, and align corporate year-end with natural business rhythms. Note: the PREC must file a T2 corporate return annually regardless of income, within 6 months of its fiscal year end.'},
+  {ic:'📋',cls:'pro',title:'Estate and succession planning advantages',body:'Corporate shares offer considerably more planning flexibility than a sole proprietorship income stream. Shares can be structured so family members benefit from future value appreciation, multiple shareholders can access their individual LCGE on a sale or wind-up, and estate freeze or family trust strategies can be implemented as the registrant approaches retirement. The corporate structure also simplifies the transfer of accumulated business wealth to the next generation.'}
+];
+
+const CONS=[
+  {ic:'💰',cls:'con',title:'Upfront incorporation and legal costs',body:'Incorporating a PREC requires a corporate lawyer to draft articles of incorporation, a share structure (including non-voting family shares if desired), a shareholders\' agreement, and employment agreements if applicable. All-in costs in Ontario typically range from $2,000–$4,500 depending on complexity. Additional one-time costs include the provincial incorporation fee, NUANS name search, and any brokerage-required legal review of existing agreements. This is a sunk cost — the break-even period on the tax saving should be calculated before committing.'},
+  {ic:'📄',cls:'con',title:'Ongoing accounting and compliance costs: $3,500–$9,000+/yr',body:'A PREC must file an annual T2 corporate tax return in addition to the registrant\'s personal T1. Additional ongoing obligations include corporate bookkeeping, HST remittances (the PREC registers as the HST filer for commissions received), payroll filings (T4 slips, PD7A remittances) if employees are paid, and annual corporate minute book maintenance. Total professional fees for accounting and tax compliance typically range $3,500–$9,000+ per year depending on the complexity of the structure, making a formal break-even analysis essential.'},
+  {ic:'⏱',cls:'con',title:'Ongoing administrative burden',body:'Properly operating a corporation requires a separate business bank account, meticulous tracking of all corporate income and expenses, timely government remittances, payroll processing if applicable, and regular director resolutions. Many registrants underestimate this overhead before incorporating. Accounting software (QuickBooks, Xero) and a dedicated bookkeeper are strongly recommended, adding further recurring cost. Failure to maintain proper corporate records can result in penalties and may undermine the professional advice received.'},
+  {ic:'↘',cls:'con',title:'No benefit if all income is immediately withdrawn',body:'The entire tax deferral advantage depends on leaving money inside the corporation. If the registrant\'s personal spending requires drawing out 100% of after-corporate-tax earnings, the benefit evaporates — dividends are then taxed personally, and Canada\'s integration system means the combined tax burden approximately equals the sole-prop rate. As a practical guideline, registrants earning less than ~$100,000 net commission annually where all income must be withdrawn for living expenses typically find that the corporate overhead exceeds the tax saving.'},
+  {ic:'⚠',cls:'con',title:'Passive income clawback of the Small Business Deduction',body:'The federal SBD begins phasing out when a CCPC\'s associated group earns more than $50,000 in passive investment income per year. The SBD business limit reduces by $5 for every $1 of passive income above $50,000, and is fully eliminated at $150,000 in passive income. For registrants who accumulate a significant corporate investment portfolio inside the PREC, this clawback can erode the central tax advantage of the corporation. Careful monitoring and potentially segregating passive assets into a holding company is advisable at higher income levels.'},
+  {ic:'🔄',cls:'con',title:'Integration: no permanent tax avoidance on eventual withdrawal',body:'Canada\'s tax system is designed for "integration" — the combined corporate and personal tax on dividend income is intended to approximate the personal tax rate had the income been earned directly. In practice, imperfect integration means small inefficiencies exist in some scenarios. The real benefit of a PREC is timing (deferral and compounding), not permanent avoidance. When retained earnings are eventually paid out as dividends, the registrant will pay personal dividend tax. Salary withdrawals restore CPP contribution entitlement; dividends do not.'},
+  {ic:'🚫',cls:'con',title:'Loss of Employment Insurance eligibility',body:'Controlling shareholders of a corporation are generally not eligible to collect EI benefits, even if they receive a T4 salary from their own corporation. This is a meaningful sacrifice for registrants who value income protection during slow markets, extended leave, or health events. The loss of EI eligibility should be weighed against the tax saving, particularly for registrants whose income fluctuates significantly from year to year.'},
+  {ic:'⚖',cls:'con',title:'Professional liability is unchanged',body:'A PREC provides no shield against professional liability under TRESA. The registrant remains personally liable for their conduct as a registrant, including RECO discipline, fines, and civil claims arising from real estate transactions. E&O insurance remains the personal obligation of the registrant and is not replaced or reduced by the corporate structure. This is a common misconception that should be explicitly addressed in any client discussion.'},
+  {ic:'🏢',cls:'con',title:'Brokerage consent and contractual compatibility',body:'Some brokerages do not yet have established processes for PREC arrangements, or impose additional conditions and fees. Existing Independent Contractor Agreements must be reviewed and potentially renegotiated. Written confirmation from the brokerage should be obtained before investing in incorporation. A brokerage change after incorporating may require amendments to corporate documentation, adding cost and complexity.'},
+  {ic:'💳',cls:'con',title:'Interaction with personal tax credits and income-tested benefits',body:'The dividend gross-up mechanism (for non-eligible dividends) inflates net income for the purpose of calculating clawbacks of personal credits and income-tested benefits such as the Canada Child Benefit, the Age Credit, and — at retirement — OAS. The method of extracting corporate income (salary vs. dividend vs. combination) must be modelled carefully by a tax advisor to avoid inadvertent benefit reductions that partially offset the corporate tax saving.'}
+];
+
+const PARTNER=[
+  {ic:'🪪',title:'A formal employment contract is mandatory',body:'The partner must become a formal employee of the PREC. A written employment agreement is required, specifying job title, duties, compensation structure, hours, and termination provisions. Ontario\'s Employment Standards Act, 2000 (ESA) applies in full — including minimum wage floors, vacation pay (4% minimum), and statutory notice and severance on termination. CRA will scrutinize the deductibility of related-party compensation if supporting documentation is absent. The contract should pre-date the first payroll payment.'},
+  {ic:'💰',title:'Payroll obligations: CPP and income tax withholdings',body:'As an employer, the PREC must deduct employee CPP contributions and income tax from each payroll cycle and remit them to CRA. The PREC also pays the employer\'s share of CPP (currently 5.95% on earnings between the basic exemption and the YMPE, plus the secondary CPP2 on earnings above that). A payroll account (RP number) must be opened with CRA. Remittance frequency depends on average monthly withholdings. T4 slips must be issued to the partner-employee annually. This is a new cost that did not exist under the sole-prop arrangement.'},
+  {ic:'🛡',title:'EI insurability: the related-person complexity',body:'Under the Employment Insurance Act, employment between related persons is deemed not insurable unless CRA is satisfied that a substantially similar contract would have been entered into at arm\'s length. A family member employed by the registrant\'s PREC is likely a related person under the Act. CRA\'s Rulings division can be asked to issue a formal determination before payroll begins. If employment is deemed not insurable: no EI premiums are deducted, no EI benefits can be claimed, and this should be confirmed proactively to avoid costly retroactive corrections.'},
+  {ic:'🧮',title:'Structuring the commission split as employment income',body:'The PREC receives 100% of the net commission from the brokerage. The partner\'s historical share (e.g., 50%) can be closely approximated through a commission-based employment arrangement — for example, paying 50% of net commission on each closed deal as employment income. This amount is deductible by the PREC as a business expense, effectively splitting taxable income between the corporation and the partner. A transaction-based formula mirrors the prior arrangement closely and tends to be more defensible to CRA than an arbitrary flat salary.'},
+  {ic:'👁',title:'Partner loses their own sole-proprietor expense deductions',body:'As an employee of the PREC, the partner can no longer deduct business expenses directly on a T2125. Vehicle costs, home office, professional memberships, and technology — previously deductible as a sole proprietor — can only be claimed as employment expenses under narrow CRA rules, generally requiring a signed T2200 Declaration of Conditions of Employment. The PREC can reimburse documented business expenses tax-free (e.g., via a mileage reimbursement policy), but this must be properly structured to avoid creating a taxable employment benefit.'},
+  {ic:'⚠',title:'Arm\'s-length test: risk of CRA disallowing compensation',body:'CRA may challenge the deductibility of compensation paid to a non-arm\'s-length employee if it is not "reasonable" in the context of what would be paid to an unrelated party. A 50% revenue-sharing salary is generally defensible if both parties demonstrably contribute equally to each transaction. Maintaining contemporaneous records of each party\'s specific role in every deal — showing listings, offers, negotiations, and closings — is the strongest protection against a reassessment disallowing the deduction.'}
+];
+
+const MX=[
+  {id:'inc',label:'Annual net commission income',sub:'After brokerage fee, before personal tax. Use a representative or average year.',opts:[{l:'Under $80,000',s:0},{l:'$80,000 – $120,000',s:1},{l:'$120,000 – $200,000',s:2},{l:'$200,000 – $350,000',s:3},{l:'Over $350,000',s:4}]},
+  {id:'ret',label:'How much income do you need to withdraw personally each year?',sub:'The more you can leave inside the corporation, the greater the deferral benefit.',opts:[{l:'Nearly all of it (90%+)',s:0},{l:'About 75%',s:1},{l:'About 50%',s:2},{l:'25% or less',s:3}]},
+  {id:'spl',label:'Family members available for income splitting',sub:'Spouse or adult children (18+) who could hold non-voting shares and may qualify under TOSI rules.',opts:[{l:'None',s:0},{l:'1 family member',s:1},{l:'2 or more',s:2}]},
+  {id:'car',label:'Years remaining in your real estate career',sub:'Longer horizon = more time for deferral to compound and for LCGE to be accessible.',opts:[{l:'Less than 5 years',s:0},{l:'5 – 10 years',s:1},{l:'10 – 20 years',s:2},{l:'More than 20 years',s:3}]},
+  {id:'adm',label:'Tolerance for additional accounting and administration',sub:'Annual corporate filings, payroll, bookkeeping — these add meaningful ongoing overhead.',opts:[{l:'Low — I want simplicity',s:0},{l:'Medium — with professional support',s:1},{l:'High — I already have an accountant',s:2}]},
+  {id:'par',label:'Do you plan to employ a co-working registrant in the PREC?',sub:'E.g., a parent, spouse, or business partner who currently shares commissions informally.',opts:[{l:'No',s:0},{l:'Yes',s:1}]},
+  {id:'hlt',label:'Are you currently paying significant health/dental costs out of pocket?',sub:'A PHSP converts personal health expenses into a corporate deduction.',opts:[{l:'No — covered elsewhere',s:0},{l:'Yes — significant annual costs',s:1}]},
+  {id:'exp',label:'Do you have significant ongoing business expenses?',sub:'Vehicle, home office, technology, marketing, and admin support costs.',opts:[{l:'Minimal',s:0},{l:'Moderate',s:1},{l:'Significant',s:2}]}
+];
+
+function renderList(containerId,data,iconClass){
+  const c=document.getElementById(containerId);
+  data.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='acc-card';
+    el.innerHTML=`
+      <div class="acc-head" onclick="this.parentElement.classList.toggle('ex')">
+        <span class="acc-icon ${iconClass}" aria-hidden="true" style="font-style:normal">${d.ic}</span>
+        <span class="acc-title">${d.title}</span>
+        <span class="acc-chev">▾</span>
+      </div>
+      <div class="acc-body">${d.body}</div>`;
+    c.appendChild(el);
+  });
+}
+
+function renderMX(){
+  const c=document.getElementById('mx-qs');
+  MX.forEach(q=>{
+    const b=document.createElement('div');
+    b.className='q-block';
+    const opts=q.opts.map(o=>`<button class="qo" data-qid="${q.id}" data-score="${o.s}" onclick="pick(this,'${q.id}')">${o.l}</button>`).join('');
+    b.innerHTML=`<div class="q-label">${q.label}</div><div class="q-sub">${q.sub}</div><div class="q-opts">${opts}</div>`;
+    c.appendChild(b);
+  });
+}
+
+function pick(btn,qid){
+  document.querySelectorAll(`.qo[data-qid="${qid}"]`).forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  ANS[qid]=parseInt(btn.dataset.score);
+  const n=Object.keys(ANS).length;
+  document.getElementById('mx-prog').firstChild.textContent=n+' of '+MX.length+' answered';
+  document.getElementById('mx-pfill').style.width=Math.round((n/MX.length)*100)+'%';
+  if(n===MX.length)calcScore();
+}
+
+function calcScore(){
+  const total=Object.values(ANS).reduce((a,b)=>a+b,0);
+  const max=MX.reduce((a,q)=>a+Math.max(...q.opts.map(o=>o.s)),0);
+  const pct=Math.round((total/max)*100);
+  let label,cat,rt,rb,col;
+  if(pct<30){
+    col='#D85A30';cat='Not recommended';
+    rt='Incorporation is unlikely to be cost-effective at this stage.';
+    rb='Based on your answers, the administrative overhead of a PREC would likely approach or exceed the tax benefit. This is typically the case when income is modest, all earnings must be withdrawn for living expenses, or the career horizon is short. Continue operating as a sole proprietor and revisit this analysis if income grows or circumstances change.';
+  } else if(pct<52){
+    col='#ba7517';cat='Marginal — model the numbers carefully';
+    rt='Incorporation may be worthwhile, but requires detailed professional modelling.';
+    rb='Some favourable factors exist in your profile, but meaningful hurdles are also present. A tax accountant should run a multi-year projection comparing after-tax outcomes under both structures. Key variables to stress-test: how much income is realistically retained each year, the projected annual accounting cost premium, and the income-splitting opportunity under TOSI rules.';
+  } else if(pct<75){
+    col='#1d9e75';cat='Good candidate';
+    rt='Incorporation appears beneficial — engage professional advisors to confirm.';
+    rb='Your profile shows several strong indicators: meaningful income, the ability to retain some earnings, and a reasonable career horizon. The tax deferral advantage and potential income-splitting benefits are likely to exceed the annual cost premium of the corporate structure. Engage a tax accountant and corporate lawyer to model your specific numbers and design an appropriate share structure.';
+  } else {
+    col='#1d9e75';cat='Strong candidate';
+    rt='Incorporation is strongly indicated — prioritise taking action.';
+    rb='Multiple high-value indicators are present: strong income, the ability to retain meaningful earnings inside the corporation, income-splitting opportunities, and a long career horizon. The compounding effect of tax deferral over your career is likely to produce a materially better long-term outcome through a PREC. Engage a tax accountant and corporate lawyer promptly to begin the incorporation process.';
+  }
+  document.getElementById('s-num').textContent=pct+'/100';
+  document.getElementById('s-cat').textContent=cat;
+  document.getElementById('s-bar').style.cssText=`width:${pct}%;background:${col}`;
+  document.getElementById('r-title').textContent=rt;
+  document.getElementById('r-body').textContent=rb;
+  const fl=document.getElementById('fl');
+  fl.innerHTML='';
+  buildFlags().forEach(f=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="fi" style="color:${f.col};font-style:normal">${f.ic}</span><span>${f.txt}</span>`;
+    fl.appendChild(li);
+  });
+  document.getElementById('sw').classList.add('vis');
+}
+
+function buildFlags(){
+  const F=[];
+  if(ANS.inc===0)F.push({ic:'⚠',col:'#D85A30',txt:'Income below typical threshold: annual corporate overhead may approach or exceed the tax saving at this income level.'});
+  if(ANS.inc>=3)F.push({ic:'★',col:'#1d9e75',txt:'High income level: the deferral advantage on retained earnings is very significant here — a strong indicator for incorporation.'});
+  if(ANS.ret===0)F.push({ic:'⚠',col:'#D85A30',txt:'Full withdrawal: if all income must be withdrawn, the deferral advantage disappears and only residual dividend efficiency remains.'});
+  if(ANS.ret>=2)F.push({ic:'★',col:'#1d9e75',txt:'Ability to retain earnings: this is the primary driver of PREC value — retained earnings compound at a much lower corporate rate.'});
+  if(ANS.spl>=1)F.push({ic:'★',col:'#1d9e75',txt:'Income-splitting opportunity: family shareholders can receive dividends in lower brackets — ensure your structure meets TOSI requirements.'});
+  if(ANS.car===0)F.push({ic:'⏱',col:'#ba7517',txt:'Short career horizon: setup costs may not be recovered, and LCGE planning requires sufficient time for qualifying conditions to be met.'});
+  if(ANS.car>=2)F.push({ic:'★',col:'#1d9e75',txt:'Long career horizon: compounding deferral and LCGE on an eventual share sale can produce substantial long-term benefit.'});
+  if(ANS.adm===0)F.push({ic:'⚠',col:'#ba7517',txt:'Low admin tolerance: this is a real practical impediment — ensure reliable accounting and bookkeeping support is in place before incorporating.'});
+  if(ANS.par===1)F.push({ic:'⚠',col:'#ba7517',txt:'Partner-employee arrangement: requires a formal employment contract, payroll setup, and an EI insurability ruling from CRA should be sought.'});
+  if(ANS.hlt===1)F.push({ic:'♥',col:'#1d9e75',txt:'PHSP opportunity: a Private Health Services Plan can convert out-of-pocket health costs into a fully deductible corporate expense.'});
+  if(ANS.exp===2)F.push({ic:'★',col:'#1d9e75',txt:'Significant business expenses: the PREC provides a disciplined, well-documented framework for claiming and substantiating ongoing business costs.'});
+  return F;
+}
+
+function resetMatrix(){
+  Object.keys(ANS).forEach(k=>delete ANS[k]);
+  document.querySelectorAll('.qo').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('sw').classList.remove('vis');
+  document.getElementById('mx-prog').firstChild.textContent='0 of 8 answered';
+  document.getElementById('mx-pfill').style.width='0%';
+}
+
+renderList('pros-list',PROS,'pro');
+renderList('cons-list',CONS,'con');
+renderList('partner-list',PARTNER,'neu');
+renderMX();
+</script>
+</body>
+</html>
